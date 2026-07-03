@@ -13,41 +13,17 @@ import {
 import { loadMeta, lookupName } from './lookup.js';
 import { computeFacts, countForSex, entryForYear } from './facts.js';
 
-// Chart colors come from JS (Recharts takes them as props), so dark mode is
-// resolved here rather than in CSS. Values mirror the tokens in styles.css.
+// Chart colors come from JS because Recharts takes them as props.
+// Values mirror the tokens in styles.css — keep the two in sync.
 const CHART_COLORS = {
-  light: {
-    series: '#b4552e',
-    grid: '#ece2d0',
-    axis: '#d5c8b2',
-    muted: '#9a8c7a',
-    marker: '#2f7d54',
-    surface: '#fffdf8',
-    ink: '#2c241b',
-  },
-  dark: {
-    series: '#cf6a3f',
-    grid: '#362e24',
-    axis: '#4a4033',
-    muted: '#93866f',
-    marker: '#3f9166',
-    surface: '#211c17',
-    ink: '#f3ead9',
-  },
+  series: '#0092ab',
+  grid: '#dde9ea',
+  axis: '#c3d6d9',
+  muted: '#7d929a',
+  marker: '#2d5fa8',
+  surface: '#fbfdfd',
+  ink: '#182c31',
 };
-
-function useDarkMode() {
-  const [dark, setDark] = useState(
-    () => window.matchMedia('(prefers-color-scheme: dark)').matches
-  );
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (e) => setDark(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-  return dark;
-}
 
 function useDebounced(value, delayMs) {
   const [debounced, setDebounced] = useState(value);
@@ -79,8 +55,7 @@ function ChartTooltip({ active, payload, label, name }) {
 }
 
 export default function App() {
-  const dark = useDarkMode();
-  const colors = dark ? CHART_COLORS.dark : CHART_COLORS.light;
+  const colors = CHART_COLORS;
 
   const [meta, setMeta] = useState(null);
   const [nameInput, setNameInput] = useState('');

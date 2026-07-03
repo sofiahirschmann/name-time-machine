@@ -1,36 +1,20 @@
-/* Warm, calm theme. Series/marker hues validated with the dataviz palette
-   checker against both surfaces (see CHART_COLORS in App.jsx for the
-   chart-side copies — keep the two in sync). */
+/* Calm teal/blue theme, light mode only. Series/marker hues validated with
+   the dataviz palette checker against the surface (see CHART_COLORS in
+   App.jsx for the chart-side copies — keep the two in sync). */
 :root {
-  --page: #f7f1e6;
-  --surface: #fffdf8;
-  --ink: #2c241b;
-  --ink-secondary: #6b5f50;
-  --ink-muted: #9a8c7a;
-  --hairline: #eadfcc;
-  --border: rgba(76, 58, 38, 0.14);
-  --series: #b4552e;
-  --series-text: #9c4a28;
-  --marker: #2f7d54;
-  --glow: rgba(180, 85, 46, 0.07);
-  --shadow: 0 1px 2px rgba(76, 58, 38, 0.05), 0 4px 14px rgba(76, 58, 38, 0.05);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #171310;
-    --surface: #211c17;
-    --ink: #f3ead9;
-    --ink-secondary: #c9bba6;
-    --ink-muted: #93866f;
-    --hairline: #362e24;
-    --border: rgba(243, 234, 217, 0.12);
-    --series: #cf6a3f;
-    --series-text: #e08a5e;
-    --marker: #3f9166;
-    --glow: rgba(207, 106, 63, 0.08);
-    --shadow: none;
-  }
+  color-scheme: light;
+  --page: #edf4f5;
+  --surface: #fbfdfd;
+  --ink: #182c31;
+  --ink-secondary: #4c6169;
+  --ink-muted: #7d929a;
+  --hairline: #d9e6e8;
+  --border: rgba(24, 60, 70, 0.14);
+  --series: #0092ab;
+  --series-text: #056c7f;
+  --marker: #2d5fa8;
+  --glow: rgba(0, 146, 171, 0.08);
+  --shadow: 0 1px 2px rgba(23, 58, 66, 0.05), 0 4px 14px rgba(23, 58, 66, 0.05);
 }
 
 * {
@@ -168,7 +152,7 @@ header h1::after {
 
 .toggle button.active {
   background: var(--series);
-  color: #fff8f2;
+  color: #f4fbfc;
   font-weight: 600;
 }
 
@@ -236,7 +220,7 @@ button.link:hover {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 8px 12px;
-  box-shadow: 0 3px 12px rgba(50, 35, 20, 0.16);
+  box-shadow: 0 3px 12px rgba(23, 58, 66, 0.16);
   font-size: 0.85rem;
 }
 
