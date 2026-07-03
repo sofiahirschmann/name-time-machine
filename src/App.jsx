@@ -17,22 +17,22 @@ import { computeFacts, countForSex, entryForYear } from './facts.js';
 // resolved here rather than in CSS. Values mirror the tokens in styles.css.
 const CHART_COLORS = {
   light: {
-    series: '#2a78d6',
-    grid: '#e1e0d9',
-    axis: '#c3c2b7',
-    muted: '#898781',
-    marker: '#e34948',
-    surface: '#fcfcfb',
-    ink: '#0b0b0b',
+    series: '#b4552e',
+    grid: '#ece2d0',
+    axis: '#d5c8b2',
+    muted: '#9a8c7a',
+    marker: '#2f7d54',
+    surface: '#fffdf8',
+    ink: '#2c241b',
   },
   dark: {
-    series: '#3987e5',
-    grid: '#2c2c2a',
-    axis: '#383835',
-    muted: '#898781',
-    marker: '#e66767',
-    surface: '#1a1a19',
-    ink: '#ffffff',
+    series: '#cf6a3f',
+    grid: '#362e24',
+    axis: '#4a4033',
+    muted: '#93866f',
+    marker: '#3f9166',
+    surface: '#211c17',
+    ink: '#f3ead9',
   },
 };
 
@@ -169,7 +169,7 @@ export default function App() {
       <header>
         <h1>Name Time Machine</h1>
         <p className="tagline">
-          How rare was your name the year you were born — and what happened to it since?
+          How rare was your name the year you were born, and what happened to it since?
         </p>
       </header>
 
@@ -217,14 +217,14 @@ export default function App() {
       {yearOutOfRange && meta && (
         <p className="notice">
           The SSA data covers {meta.minYear}–{meta.maxYear}. Pick a year in that range
-          to see birth-year facts — the curve below still shows the full history.
+          to see birth-year facts. The curve below still shows the full history.
         </p>
       )}
 
       {result.status === 'notfound' && (
         <div className="notice">
           <p>
-            No record of “{debouncedName.trim()}” — it may have had fewer than 5 births
+            No record of “{debouncedName.trim()}”. It may have had fewer than 5 births
             in every year, which the SSA doesn’t publish.
           </p>
           {result.suggestions.length > 0 && (

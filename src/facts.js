@@ -37,7 +37,7 @@ export function birthYearFact(series, name, year, sex) {
       detail:
         `The SSA recorded fewer than 5 babies named ${name}` +
         (sex === 'both' ? '' : sex === 'F' ? ' (girls)' : ' (boys)') +
-        ` in ${year} — possibly none at all. Names under 5 occurrences a year are excluded from the public data.`,
+        ` in ${year}, possibly none at all. Names under 5 occurrences a year are excluded from the public data.`,
     };
   }
   const count = countForSex(entry, sex);
@@ -90,7 +90,7 @@ export function peakFact(series, name, year, sex) {
   const diff = peakYear - year;
   const relation =
     diff === 0
-      ? `${year} was the peak — you had impeccable timing`
+      ? `${year} was the peak. You had impeccable timing`
       : diff > 0
         ? `${Math.abs(diff)} year${Math.abs(diff) === 1 ? '' : 's'} before the peak`
         : `${Math.abs(diff)} year${Math.abs(diff) === 1 ? '' : 's'} after the peak`;
@@ -136,7 +136,7 @@ export function trendFact(series, name, year, sex, meta) {
   const ratio = recentAvg / birthCount;
   let verdict;
   if (recentAvg < 5) {
-    verdict = `${name} has all but vanished — the SSA barely records it anymore.`;
+    verdict = `${name} has all but vanished. The SSA barely records it anymore.`;
   } else if (ratio >= 1.15) {
     verdict = `${name} is on the rise: about ${fmt(Math.round(recentAvg))} a year now vs. ${fmt(birthCount)} the year you were born.`;
   } else if (ratio <= 0.85) {
